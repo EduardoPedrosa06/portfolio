@@ -7,12 +7,12 @@
 // paragrafos: cada texto entre aspas vira um parágrafo.
 // interesses: coisas suas fora da programação (3 ou 4 é o ideal).
 const sobre = {
-    paragrafos: [
+  paragrafos: [
     'Nasci e cresci em Recife. Durante muito tempo, o caminho esperado para mim era o de uma carreira tradicional, estável e previsível. Mas eu nunca me vi seguindo um roteiro pronto: queria construir algo meu.',
     'Encontrei isso na programação. Ela me dá autonomia para empreender, criar soluções que chegam a qualquer lugar e trabalhar com pessoas do mundo todo, conhecendo culturas diferentes da minha no caminho.',
     'Na gestão, o que me move não é dar ordens, mas entender o problema como um todo, tanto do grupo quanto de cada pessoa, e encontrar uma forma de resolvê-lo em que todos evoluam juntos. O back-end é onde estão os desafios que mais me prendem: quero entendê-lo por completo para conseguir explicá-lo e simplificá-lo para minha equipe, e assim fazer o projeto avançar com leveza.'
   ],
-   interesses: [
+  interesses: [
     {
       titulo: 'Alvirrubro de berço',
       descricao: 'Cresci indo aos Aflitos com minha família para ver o Náutico. Hoje, cada jogo mistura saudade do passado com o carinho pelas memórias que continuo criando lá.'
@@ -43,18 +43,20 @@ const formacao = [
 // ----- CERTIFICADOS -----
 // arquivo: nome do arquivo dentro de assets/certificados/ (.jpg, .png ou .pdf)
 //          deixe '' (vazio) se ainda não tiver certificado (ex.: curso em andamento)
+// Prefira imagens (.jpg ou .png). Use .pdf só para certificados com 2 páginas.
+// Nomes de arquivo: minúsculas, sem acento, sem espaço (use hífen).
 const certificados = [
   {
     nome: 'Python Essentials',
     instituicao: 'CISCO Academy',
     ano: '2026',
-    arquivo: 'Python_Essentials_1.pdf'
+    arquivo: 'cisco-python-essentials.jpg'
   },
   {
     nome: 'Excel',
     instituicao: 'ALURA',
     ano: '2026',
-    arquivo: 'Trilha  Excel - Inglês Alura.pdf'
+    arquivo: 'trilha-excel-alura.pdf'
   }
 ];
 
@@ -72,11 +74,11 @@ const habilidades = [
   },
   {
     grupo: 'Gestão',
-    itens: ['Scrum', 'Kanban', 'GitHub Projects', 'Notion', 'Figma']
+    itens: ['Scrum', 'Kanban', 'GitHub Projects', 'Notion']
   },
   {
     grupo: 'Ferramentas',
-    itens: ['Git', 'GitHub', 'VS Code', 'Arduino']
+    itens: ['Git', 'GitHub', 'VS Code', 'Arduino', 'Figma']
   }
 ];
 
@@ -84,24 +86,21 @@ const habilidades = [
 // A ordem da lista é a ordem da hélice (o primeiro vira o 01).
 // imagem: nome do arquivo dentro de assets/projetos/ (logo, print ou design)
 //         deixe '' (vazio) se o projeto ainda não tiver imagem
+// textoLink: opcional; texto do botão. Sem ele, aparece "Ver código no GitHub →".
 const projetos = [
+  {
+    nome: 'Alô Recife',
+    descricao: 'Projeto desenvolvido em equipe na CESAR School, unindo alunos de Ciência da Computação e Design. O Alô Recife transforma orelhões desativados em Totenfones: a partir de algumas perguntas simples, eles recomendam o passeio ideal para o perfil de cada pessoa, dos pontos turísticos clássicos aos cantinhos pouco conhecidos. O hardware foi montado com Arduino e programado em C/C++.',
+    imagem: 'alo-recife.png',
+    tecnologias: ['Arduino', 'C/C++'],
+    link: 'https://sites.google.com/cesar.school/projeto-1-g10/home',
+    textoLink: 'Visitar site do projeto →'
+  },
   {
     nome: 'SentinelaLog',
     descricao: 'Sistema de cibersegurança em Python que monitora acessos em laboratórios de informática e classifica cada um como normal, suspeito ou crítico, explicando o motivo. Os registros são imutáveis e protegidos por um selo de integridade encadeado, inspirado em cadeias de hash, que denuncia qualquer alteração. Inclui auditoria completa, bloqueio automático após falhas e um assistente de IA para explicar os riscos.',
-    imagem: 'SentinelaLog.jpeg',
+    imagem: 'sentinelalog.jpeg',
+    tecnologias: ['Python', 'Groq API'],
     link: 'https://github.com/joaofilipe23/Repositorio-do-Projeto-SentinelaLog'
-  },
-  { nome: 'Projeto Dois',   
-    descricao: 'Descrição do projeto dois.',   
-    imagem: '', 
-    link: 'https://github.com/EduardoPedrosa06'
-   },
-  { nome: 'Projeto Três',   descricao: 'Descrição do projeto três.',   link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Quatro', descricao: 'Descrição do projeto quatro.', link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Cinco',  descricao: 'Descrição do projeto cinco.',  link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Seis',   descricao: 'Descrição do projeto seis.',   link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Sete',   descricao: 'Descrição do projeto sete.',   link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Oito',   descricao: 'Descrição do projeto oito.',   link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Nove',   descricao: 'Descrição do projeto nove.',   link: 'https://github.com/EduardoPedrosa06' },
-  { nome: 'Projeto Dez',    descricao: 'Descrição do projeto dez.',    link: 'https://github.com/EduardoPedrosa06' }
+  }
 ];

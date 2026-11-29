@@ -23,7 +23,24 @@
   display: none !important;
 }
 
-html { scroll-behavior: smooth; }
+[hidden] {
+  display: none !important;
+}
+
+/* Texto só para leitores de tela (invisível na tela) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 40px;
+}
 
 body {
   margin: 0;
@@ -189,6 +206,7 @@ p {
 }
 
 .apresentacao__email:hover .apresentacao__email-acao,
+.apresentacao__email:focus-visible .apresentacao__email-acao,
 .apresentacao__email.copiado .apresentacao__email-acao {
   opacity: 1;
 }
@@ -224,24 +242,30 @@ main {
   margin-bottom: 0.4rem;
 }
 
-/* Animação suave ao rolar */
-.revelar {
+/* Animação suave ao rolar
+   (anima o conteúdo da seção, e não a seção em si, para não
+   atrapalhar a posição de parada dos links do menu) */
+.revelar > * {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.revelar.visivel {
+.revelar.visivel > * {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .revelar {
+  html { scroll-behavior: auto; }
+
+  .revelar > * {
     opacity: 1;
     transform: none;
     transition: none;
   }
+
+  .detalhes.trocando { animation: none; }
 }
 
 /* ===== SOBRE MIM ===== */
@@ -496,14 +520,13 @@ main {
   align-items: center;
   gap: 0.2rem;
   padding: 0.5rem;
-  background: var(--azul-escuro);
+  background-color: var(--azul-escuro);
   border: 1px solid var(--dourado-fosco);
   color: var(--branco);
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
-  background-color: var(--azul-escuro);
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .helice__numero {
@@ -532,15 +555,13 @@ main {
 }
 
 .helice__item:hover {
-  background-color: var(--azul-realce);}
-
+  background-color: var(--azul-realce);
+}
 
 .helice__item.ativo {
   background-color: var(--azul-realce);
   border-color: var(--champanhe);
 }
-
-
 
 /* ===== PROJETOS: CAIXA DE DETALHES ===== */
 .detalhes {
@@ -580,6 +601,17 @@ main {
 .detalhes__descricao {
   color: var(--cinza-azulado);
   margin: 0 0 2rem;
+}
+
+.detalhes__tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+}
+
+.detalhes__tecnologias:empty {
+  display: none;
 }
 
 .detalhes__link {
@@ -680,7 +712,9 @@ main {
 
 /* ===== CELULAR ===== */
 @media (max-width: 800px) {
-    .menu {
+  html { scroll-padding-top: 100px; }
+
+  .menu {
     flex-direction: column;
     gap: 0.6rem;
     padding: 0.8rem 1rem;
@@ -696,16 +730,13 @@ main {
 
   .menu__links a { font-size: 0.8rem; }
 
-  .secao { scroll-margin-top: 130px; }
-
   .apresentacao {
     flex-direction: column;
     text-align: center;
     gap: 2rem;
     padding: 4rem 1.5rem;
+    overflow-x: clip;
   }
-  
-  .apresentacao { overflow-x: clip; }
 
   .apresentacao::before {
     inset: 0 -20% 40% -20%;
@@ -713,7 +744,6 @@ main {
     mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
   }
 
-  
   .apresentacao h1 { font-size: 2.4rem; }
 
   .apresentacao__descricao { margin: 0 auto 1.5rem; }

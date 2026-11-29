@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Eduardo Pedrosa, desenvolvedor back-end e gestão em TI.">
+  <meta name="description" content="Portfólio de Eduardo Pedrosa: desenvolvimento back-end e gestão em TI. Estudante de Ciência da Computação na CESAR School.">
+  <meta name="theme-color" content="#020A17">
   <title>Eduardo Pedrosa — Portfólio</title>
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
 
@@ -43,28 +44,29 @@
         <p class="apresentacao__descricao">
           Gosto de entender um sistema por inteiro: do código que roda no servidor à forma como o projeto é planejado e&nbsp;entregue.
         </p>
-       <button class="apresentacao__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
-  <span class="apresentacao__email-texto">eduardopedrosamiranda@gmail.com</span>
-  <span class="apresentacao__email-acao copiar-email__acao">copiar</span>
-</button>
+        <button class="apresentacao__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
+          <span class="apresentacao__email-texto">eduardopedrosamiranda@gmail.com</span>
+          <span class="apresentacao__email-acao copiar-email__acao">copiar</span>
+          <span class="copiar-email__status sr-only" role="status" aria-live="polite"></span>
+        </button>
       </div>
     </section>
 
     <!-- ===== SOBRE MIM ===== -->
-<section id="sobre" class="secao">
-  <h2 class="secao__titulo">Sobre mim</h2>
+    <section id="sobre" class="secao">
+      <h2 class="secao__titulo">Sobre mim</h2>
 
-  <div class="sobre__conteudo">
-    <!-- Esquerda: texto (criado a partir de js/dados.js) -->
-    <div class="sobre__texto"></div>
+      <div class="sobre__conteudo">
+        <!-- Esquerda: texto (criado a partir de js/dados.js) -->
+        <div class="sobre__texto"></div>
 
-    <!-- Direita: interesses fora do código -->
-    <div class="sobre__interesses">
-      <h3 class="sobre__subtitulo">O que me move</h3>
-      <ul class="sobre__lista"></ul>
-    </div>
-  </div>
-</section>
+        <!-- Direita: interesses pessoais (criados a partir de js/dados.js) -->
+        <div class="sobre__interesses">
+          <h3 class="sobre__subtitulo">O que me move</h3>
+          <ul class="sobre__lista"></ul>
+        </div>
+      </div>
+    </section>
 
     <!-- ===== FORMAÇÃO ===== -->
     <section id="formacao" class="secao">
@@ -80,12 +82,12 @@
     </section>
 
     <!-- ===== HABILIDADES ===== -->
-<section id="habilidades" class="secao">
-  <h2 class="secao__titulo">Habilidades</h2>
+    <section id="habilidades" class="secao">
+      <h2 class="secao__titulo">Habilidades</h2>
 
-  <!-- Os grupos são criados pelo JavaScript a partir de js/dados.js -->
-  <div class="habilidades__grade"></div>
-</section>
+      <!-- Os grupos são criados pelo JavaScript a partir de js/dados.js -->
+      <div class="habilidades__grade"></div>
+    </section>
 
     <!-- ===== PROJETOS ===== -->
     <section id="projetos" class="secao">
@@ -101,10 +103,11 @@
         <article class="detalhes">
           <p class="detalhes__numero">—</p>
           <h3 class="detalhes__nome">Selecione um projeto</h3>
-         <img class="detalhes__imagem" src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
+          <img class="detalhes__imagem" src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
           <p class="detalhes__descricao">
             Clique em um dos cards da hélice para ver os detalhes. Você também pode arrastar para girar.
           </p>
+          <ul class="detalhes__tecnologias"></ul>
           <a class="detalhes__link" href="#" target="_blank" hidden>Ver código no GitHub →</a>
         </article>
       </div>
@@ -116,14 +119,15 @@
   <footer id="contato" class="rodape">
     <p class="rodape__chamada">Vamos conversar?</p>
     <div class="rodape__contato">
-    <button class="rodape__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
-    <span class="rodape__email-texto">eduardopedrosamiranda@gmail.com</span>
-    <span class="rodape__email-acao copiar-email__acao">Copiar</span>
-  </button>
-  <a href="https://mail.google.com/mail/?view=cm&to=eduardopedrosamiranda@gmail.com" target="_blank" class="rodape__gmail">
-    ou escrever pelo Gmail →
-  </a>
-</div>
+      <button class="rodape__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
+        <span class="rodape__email-texto">eduardopedrosamiranda@gmail.com</span>
+        <span class="rodape__email-acao copiar-email__acao">Copiar</span>
+        <span class="copiar-email__status sr-only" role="status" aria-live="polite"></span>
+      </button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;to=eduardopedrosamiranda@gmail.com" target="_blank" class="rodape__gmail">
+        ou escrever pelo Gmail →
+      </a>
+    </div>
     <ul class="rodape__links">
       <li><a href="https://github.com/EduardoPedrosa06" target="_blank">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/eduardo-pedrosa-miranda-3baa12435/" target="_blank">LinkedIn</a></li>

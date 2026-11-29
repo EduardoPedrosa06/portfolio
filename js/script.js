@@ -2,7 +2,7 @@
 // PROJETOS (HÉLICE)
 // ============================================
 
-// ===== 2. ELEMENTOS DA PÁGINA =====
+// ===== 1. ELEMENTOS DA PÁGINA =====
 const palco = document.querySelector('.palco');
 const helice = document.querySelector('.helice');
 const caixa = document.querySelector('.detalhes');
@@ -11,12 +11,26 @@ const caixaNome = document.querySelector('.detalhes__nome');
 const caixaImagem = document.querySelector('.detalhes__imagem');
 const caixaDescricao = document.querySelector('.detalhes__descricao');
 const caixaLink = document.querySelector('.detalhes__link');
+const caixaTecnologias = document.querySelector('.detalhes__tecnologias');
 
-// ===== 3. CONFIGURAÇÕES DA ESPIRAL =====
-const itensPorVolta = 8;
+// ===== 2. CONFIGURAÇÕES DA ESPIRAL =====
+const itensPorVolta = Math.min(8, Math.max(3, projetos.length));
 const passoAngulo = 360 / itensPorVolta;
-const passoAltura = 40;
+const passoAltura = Math.min(40, 420 / Math.max(1, projetos.length - 1));
 let raio = 260; // recalculado conforme o tamanho da tela
+
+// ===== 3. ESTADO DA ANIMAÇÃO =====
+let rotacao = 0;
+let velocidade = 0.15;
+let alvo = null;       // ângulo para onde a hélice deve ir ao selecionar
+let arrastando = false;
+let moveu = false;
+let inicioX = 0;
+let ultimoX = 0;
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  velocidade = 0;
+}
 
 // ===== 4. CRIAR OS CARDS A PARTIR DOS DADOS =====
 projetos.forEach((projeto, i) => {
@@ -41,6 +55,12 @@ projetos.forEach((projeto, i) => {
   card.addEventListener('click', () => {
     if (moveu) return; // foi um arraste, não um clique
     selecionar(i, card);
+  });
+
+  card.addEventListener('focus', () => {
+    const angulo = Number(card.dataset.angulo);
+    const voltas = Math.round((rotacao - angulo) / 360);
+    alvo = angulo + voltas * 360;
   });
 
   helice.appendChild(card);
@@ -71,6 +91,15 @@ function selecionar(indice, card) {
   caixaNome.textContent = projeto.nome;
   caixaDescricao.textContent = projeto.descricao;
 
+  // tecnologias usadas (etiquetas)
+  caixaTecnologias.innerHTML = '';
+  (projeto.tecnologias || []).forEach((nome) => {
+    const item = document.createElement('li');
+    item.className = 'habilidades__item';
+    item.textContent = nome;
+    caixaTecnologias.appendChild(item);
+  });
+
   // imagem do projeto (só aparece se o projeto tiver uma)
   if (projeto.imagem) {
     caixaImagem.src = `assets/projetos/${projeto.imagem}`;
@@ -79,8 +108,14 @@ function selecionar(indice, card) {
   } else {
     caixaImagem.hidden = true;
   }
-  caixaLink.href = projeto.link;
-  caixaLink.hidden = false;
+  // botão de link (só aparece se o projeto tiver um link)
+  if (projeto.link) {
+    caixaLink.href = projeto.link;
+    caixaLink.textContent = projeto.textoLink || 'Ver código no GitHub →';
+    caixaLink.hidden = false;
+  } else {
+    caixaLink.hidden = true;
+  }
 
   // reinicia a animação de entrada da caixa
   caixa.classList.remove('trocando');
@@ -98,18 +133,6 @@ function selecionar(indice, card) {
 }
 
 // ===== 6. ANIMAÇÃO =====
-let rotacao = 0;
-let velocidade = 0.15;
-let alvo = null;       // ângulo para onde a hélice deve ir ao selecionar
-let arrastando = false;
-let moveu = false;
-let inicioX = 0;
-let ultimoX = 0;
-
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  velocidade = 0;
-}
-
 function animar() {
   if (alvo !== null) {
     rotacao += (alvo - rotacao) * 0.08;   // aproxima suavemente do alvo
@@ -126,10 +149,20 @@ function animar() {
     card.style.pointerEvents = frente > 0.5 ? 'auto' : 'none'; // só os da frente são clicáveis
   });
 
-  requestAnimationFrame(animar);
+  if (animando) requestAnimationFrame(animar);
 }
 
-animar();
+// só anima quando a seção de projetos está visível na tela
+let animando = false;
+
+new IntersectionObserver(([entrada]) => {
+  if (entrada.isIntersecting && !animando) {
+    animando = true;
+    requestAnimationFrame(animar);
+  } else if (!entrada.isIntersecting) {
+    animando = false;
+  }
+}).observe(palco);
 
 // ===== 7. ARRASTAR =====
 palco.addEventListener('pointerdown', (e) => {
@@ -151,8 +184,12 @@ window.addEventListener('pointermove', (e) => {
   ultimoX = e.clientX;
 });
 
-window.addEventListener('pointerup', () => {
-  arrastando = false;
+// pointerup: soltou o mouse/dedo
+// pointercancel: o celular "roubou" o toque (ex.: rolagem da página)
+['pointerup', 'pointercancel'].forEach((evento) => {
+  window.addEventListener(evento, () => {
+    arrastando = false;
+  });
 });
 
 // ============================================
@@ -180,6 +217,7 @@ formacao.forEach((item) => {
 
   destaques.appendChild(card);
 });
+
 const modal = document.querySelector('#modal-certificado');
 const modalConteudo = document.querySelector('.modal__conteudo');
 const botaoFechar = document.querySelector('.modal__fechar');
@@ -208,11 +246,16 @@ certificados.forEach((curso) => {
   listaCertificados.appendChild(item);
 });
 
-// Mostra o certificado no modal (imagem ou PDF)
+// Mostra o certificado: imagem no modal; PDF no modal (computador) ou em nova aba (celular)
 function abrirCertificado(curso) {
   const caminho = `assets/certificados/${curso.arquivo}`;
 
   if (curso.arquivo.endsWith('.pdf')) {
+    // no celular, PDF dentro da página não funciona: abre numa aba nova
+    if (window.innerWidth < 800) {
+      window.open(caminho, '_blank');
+      return;
+    }
     modalConteudo.innerHTML = `<iframe src="${caminho}" title="${curso.nome}"></iframe>`;
   } else {
     modalConteudo.innerHTML = `<img src="${caminho}" alt="Certificado: ${curso.nome}">`;
@@ -309,6 +352,7 @@ sobre.interesses.forEach((interesse) => {
 document.querySelectorAll('.copiar-email').forEach((botao) => {
   const acao = botao.querySelector('.copiar-email__acao');
   const textoOriginal = acao.textContent;
+  const status = botao.querySelector('.copiar-email__status');
 
   botao.addEventListener('click', async () => {
     try {
@@ -321,8 +365,10 @@ document.querySelectorAll('.copiar-email').forEach((botao) => {
     }
 
     setTimeout(() => {
+      status.textContent = '';
       acao.textContent = textoOriginal;
       botao.classList.remove('copiado');
+      status.textContent = 'E-mail copiado para a área de transferência.';
     }, 2000);
   });
 });
