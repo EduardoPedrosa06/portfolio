@@ -193,6 +193,26 @@ main {
   margin-bottom: 0.4rem;
 }
 
+/* Animação suave ao rolar */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* ===== FORMAÇÃO: DESTAQUE ===== */
 .formacao__destaques {
   display: grid;
