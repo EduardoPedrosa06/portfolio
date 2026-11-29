@@ -40,11 +40,15 @@ const certificados = [
 const projetos = [
   {
     nome: 'SentinelaLog',
-    descricao: 'Descrição do SentinelaLog: o que ele faz, qual problema resolve e o que você aprendeu construindo.',
-    imagem: 'sentinelalog.png',
-    link: 'https://github.com/EduardoPedrosa06'
+    descricao: 'Sistema de cibersegurança em Python que monitora acessos em laboratórios de informática e classifica cada um como normal, suspeito ou crítico, explicando o motivo. Os registros são imutáveis e protegidos por um selo de integridade encadeado, inspirado em cadeias de hash, que denuncia qualquer alteração. Inclui auditoria completa, bloqueio automático após falhas e um assistente de IA para explicar os riscos.',
+    imagem: 'SentinelaLog.jpeg',
+    link: 'https://github.com/joaofilipe23/Repositorio-do-Projeto-SentinelaLog'
   },
-  { nome: 'Projeto Dois',   descricao: 'Descrição do projeto dois.',   imagem: '', link: 'https://github.com/EduardoPedrosa06' },
+  { nome: 'Projeto Dois',   
+    descricao: 'Descrição do projeto dois.',   
+    imagem: '', 
+    link: 'https://github.com/EduardoPedrosa06'
+   },
   { nome: 'Projeto Três',   descricao: 'Descrição do projeto três.',   link: 'https://github.com/EduardoPedrosa06' },
   { nome: 'Projeto Quatro', descricao: 'Descrição do projeto quatro.', link: 'https://github.com/EduardoPedrosa06' },
   { nome: 'Projeto Cinco',  descricao: 'Descrição do projeto cinco.',  link: 'https://github.com/EduardoPedrosa06' },

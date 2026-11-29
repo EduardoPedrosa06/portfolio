@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <!-- Linhas de circuito (traço dourado fosco) -->
+  <g stroke="#B0A282" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="0,70 120,70 150,40 260,40" />
+    <polyline points="0,100 90,100 130,140 230,140 260,110 330,110" />
+    <polyline points="40,180 150,180 180,210 300,210" />
+    <polyline points="0,260 70,260 110,300 220,300 250,330 360,330" />
+    <polyline points="0,350 140,350 170,380 280,380" />
+    <polyline points="160,0 160,20 200,60 200,90" />
+    <polyline points="380,420 380,390 410,360 470,360" />
+  </g>
+
+  <!-- Linhas tracejadas (bronze, mais discretas) -->
+  <g stroke="#7F6938" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round">
+    <line x1="260" y1="40" x2="400" y2="40" />
+    <line x1="300" y1="210" x2="430" y2="210" />
+    <line x1="280" y1="380" x2="380" y2="380" />
+    <line x1="230" y1="140" x2="230" y2="240" />
+  </g>
+
+  <!-- Pontos de conexão -->
+  <g stroke="#B0A282" stroke-width="1.2" fill="#020A17">
+    <circle cx="260" cy="40" r="4" />
+    <circle cx="330" cy="110" r="4" />
+    <circle cx="300" cy="210" r="4" />
+    <circle cx="360" cy="330" r="4" />
+    <circle cx="280" cy="380" r="4" />
+    <circle cx="200" cy="90" r="4" />
+    <circle cx="470" cy="360" r="4" />
+  </g>
+  <g fill="#B0A282">
+    <circle cx="400" cy="40" r="2" />
+    <circle cx="430" cy="210" r="2" />
+    <circle cx="230" cy="240" r="2" />
+  </g>
+
+  <!-- Símbolos de código -->
+  <g fill="#B0A282" font-family="monospace" font-size="18">
+    <text x="60" y="55">{ }</text>
+    <text x="290" y="70">&lt;/&gt;</text>
+    <text x="80" y="235">[ / ]</text>
+    <text x="340" y="180">&lt;/.&gt;</text>
+    <text x="130" y="330">{ }</text>
+    <text x="400" y="310">&lt;/&gt;</text>
+    <text x="40" y="400">...</text>
+  </g>
+</svg>
