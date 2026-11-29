@@ -33,6 +33,28 @@ const certificados = [
   }
 ];
 
+// ----- HABILIDADES -----
+// Cada grupo tem um título e uma lista de itens.
+// Deixe apenas o que você realmente usa: em entrevistas, perguntam sobre o que está aqui.
+const habilidades = [
+  {
+    grupo: 'Back-end',
+    itens: ['C#', '.NET', 'ASP.NET Core', 'Python']
+  },
+  {
+    grupo: 'Outras linguagens',
+    itens: ['C/C++', 'JavaScript', 'HTML', 'CSS']
+  },
+  {
+    grupo: 'Gestão',
+    itens: ['Scrum', 'Kanban', 'GitHub Projects', 'Notion']
+  },
+  {
+    grupo: 'Ferramentas',
+    itens: ['Git', 'GitHub', 'VS Code', 'Arduino']
+  }
+];
+
 // ----- PROJETOS -----
 // A ordem da lista é a ordem da hélice (o primeiro vira o 01).
 // imagem: nome do arquivo dentro de assets/projetos/ (logo, print ou design)

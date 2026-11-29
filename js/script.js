@@ -227,3 +227,32 @@ botaoFechar.addEventListener('click', () => modal.close());
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
 });
+
+// ============================================
+// HABILIDADES
+// ============================================
+
+const grade = document.querySelector('.habilidades__grade');
+
+habilidades.forEach((bloco) => {
+  const grupo = document.createElement('div');
+  grupo.className = 'habilidades__grupo';
+
+  const titulo = document.createElement('h3');
+  titulo.className = 'habilidades__titulo';
+  titulo.textContent = bloco.grupo;
+
+  const lista = document.createElement('ul');
+  lista.className = 'habilidades__lista';
+
+  bloco.itens.forEach((nome) => {
+    const item = document.createElement('li');
+    item.className = 'habilidades__item';
+    item.textContent = nome;
+    lista.appendChild(item);
+  });
+
+  grupo.appendChild(titulo);
+  grupo.appendChild(lista);
+  grade.appendChild(grupo);
+});
