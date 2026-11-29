@@ -45,6 +45,10 @@ a:hover { color: var(--branco); }
 
 ul { list-style: none; margin: 0; padding: 0; }
 
+p {
+  text-wrap: pretty;
+}
+
 /* Contorno visível para quem navega pelo teclado (Tab) */
 :focus-visible {
   outline: 2px solid var(--champanhe);
@@ -125,6 +129,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   color: var(--cinza-azulado);
   max-width: 45ch;
   margin: 0 0 1.5rem;
+  text-wrap: pretty;
 }
 
 .apresentacao__email {
@@ -298,8 +303,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .helice {
   position: relative;
-  width: 150px;
-  height: 85px;
+  width: 180px;
+  height: 100px;
   transform-style: preserve-3d;
 }
 
@@ -321,10 +326,29 @@ ul { list-style: none; margin: 0; padding: 0; }
   transition: background 0.2s, border-color 0.2s;
 }
 
-.helice__item span {
+.helice__numero {
   color: var(--dourado-fosco);
   font-size: 0.75rem;
   letter-spacing: 0.15em;
+}
+
+.helice__item.ativo .helice__numero {
+  color: var(--champanhe);
+}
+
+/* Variação: card com imagem do projeto */
+.helice__item--imagem {
+  background-size: cover;
+  background-position: center;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+}
+
+.helice__item--imagem .helice__nome {
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .helice__item:hover { background: var(--azul-realce); }
@@ -334,7 +358,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-color: var(--champanhe);
 }
 
-.helice__item.ativo span { color: var(--champanhe); }
+
 
 /* ===== PROJETOS: CAIXA DE DETALHES ===== */
 .detalhes {
@@ -363,6 +387,12 @@ ul { list-style: none; margin: 0; padding: 0; }
   object-fit: cover;
   border: 1px solid var(--grafite);
   margin: 0 0 1.2rem;
+}
+
+.detalhes__imagem[src$="logo.png"] {
+  object-fit: contain;
+  padding: 1.5rem;
+  background: var(--noite);
 }
 
 .detalhes__descricao {

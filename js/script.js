@@ -24,7 +24,18 @@ projetos.forEach((projeto, i) => {
 
   const card = document.createElement('button');
   card.className = 'helice__item';
-  card.innerHTML = `<span>${numero}</span>${projeto.nome}`;
+  card.innerHTML = `
+    <span class="helice__numero">${numero}</span>
+    <span class="helice__nome">${projeto.nome}</span>
+  `;
+
+  // se o projeto tiver imagem, ela vira o fundo do card
+  if (projeto.imagem) {
+    card.classList.add('helice__item--imagem');
+    card.style.backgroundImage =
+      `linear-gradient(to top, rgba(2, 10, 23, 0.9), rgba(2, 10, 23, 0.1)),
+       url(assets/projetos/${projeto.imagem})`;
+  }
   card.dataset.angulo = i * passoAngulo;
 
   card.addEventListener('click', () => {

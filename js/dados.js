@@ -7,11 +7,11 @@
 // status: por exemplo 'Em andamento', 'Concluído' ou 'Trancado'
 const formacao = [
   {
-    curso: 'Graduação em [nome do curso]',
-    instituicao: 'Nome da faculdade',
-    periodo: '2024 – 2028',
+    curso: 'Graduação em Ciência da Computação',
+    instituicao: 'CESAR School',
+    periodo: '2026 – 2030',
     status: 'Em andamento',
-    descricao: 'Uma ou duas frases sobre o curso ou o que você tem estudado nele.'
+    descricao: 'Estudo os fundamentos da computação (lógica, algoritmos, sistemas e bancos de dados) e busco unir essa base técnica à gestão: planejar, priorizar e entregar projetos.'
   }
 ];
 
@@ -20,16 +20,16 @@ const formacao = [
 //          deixe '' (vazio) se ainda não tiver certificado (ex.: curso em andamento)
 const certificados = [
   {
-    nome: 'Nome do curso',
-    instituicao: 'Instituição',
+    nome: 'Python Essentials',
+    instituicao: 'CISCO Academy',
     ano: '2026',
-    arquivo: 'curso-2.jpg'
+    arquivo: 'Python_Essentials_1.pdf'
   },
   {
-    nome: 'Nome do curso',
-    instituicao: 'Instituição',
-    ano: '2025',
-    arquivo: 'curso-1.jpg'
+    nome: 'Excel',
+    instituicao: 'ALURA',
+    ano: '2026',
+    arquivo: 'Trilha  Excel - Inglês Alura.pdf'
   }
 ];
 
