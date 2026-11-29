@@ -158,8 +158,39 @@ p {
 }
 
 .apresentacao__email {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.apresentacao__email-texto {
+  color: var(--champanhe);
   border-bottom: 1px solid var(--dourado-fosco);
   padding-bottom: 2px;
+  transition: color 0.2s;
+}
+
+.apresentacao__email:hover .apresentacao__email-texto {
+  color: var(--branco);
+}
+
+.apresentacao__email-acao {
+  color: var(--cinza-azulado);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.apresentacao__email:hover .apresentacao__email-acao,
+.apresentacao__email.copiado .apresentacao__email-acao {
+  opacity: 1;
 }
 
 /* ===== SEÇÕES (padrão) ===== */
@@ -211,6 +242,51 @@ main {
     transform: none;
     transition: none;
   }
+}
+
+/* ===== SOBRE MIM ===== */
+.sobre__conteudo {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.sobre__texto p {
+  margin: 0 0 1.2rem;
+  max-width: 60ch;
+}
+
+.sobre__texto p:first-child {
+  font-size: 1.15rem;
+  color: var(--champanhe);
+}
+
+.sobre__subtitulo {
+  font-family: var(--fonte-texto);
+  color: var(--dourado-fosco);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0 0 0.5rem;
+}
+
+.sobre__item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--grafite);
+}
+
+.sobre__item-titulo {
+  display: block;
+  color: var(--champanhe);
+  font-weight: 500;
+}
+
+.sobre__item-descricao {
+  display: block;
+  color: var(--cinza-azulado);
+  font-size: 0.9rem;
 }
 
 /* ===== FORMAÇÃO: DESTAQUE ===== */
@@ -543,6 +619,49 @@ main {
   margin: 0 0 0.5rem;
 }
 
+.rodape__contato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rodape__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.7rem 0.7rem 1.2rem;
+  background: var(--azul-escuro);
+  border: 1px solid var(--dourado-fosco);
+  color: var(--branco);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.rodape__email:hover {
+  border-color: var(--champanhe);
+}
+
+.rodape__email-acao {
+  padding: 0.3rem 0.7rem;
+  background: var(--champanhe);
+  color: var(--noite);
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 6.5rem;
+  transition: background 0.2s;
+}
+
+.rodape__email.copiado .rodape__email-acao {
+  background: var(--branco);
+}
+
+.rodape__gmail {
+  color: var(--cinza-azulado);
+  font-size: 0.85rem;
+}
+
 .rodape__links {
   display: flex;
   justify-content: center;
@@ -561,7 +680,23 @@ main {
 
 /* ===== CELULAR ===== */
 @media (max-width: 800px) {
-  .menu__links { gap: 1.2rem; }
+    .menu {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .menu__logo img { height: 40px; }
+
+  .menu__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.1rem;
+  }
+
+  .menu__links a { font-size: 0.8rem; }
+
+  .secao { scroll-margin-top: 130px; }
 
   .apresentacao {
     flex-direction: column;
@@ -570,12 +705,15 @@ main {
     padding: 4rem 1.5rem;
   }
   
+  .apresentacao { overflow-x: clip; }
+
   .apresentacao::before {
     inset: 0 -20% 40% -20%;
     -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
     mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
   }
 
+  
   .apresentacao h1 { font-size: 2.4rem; }
 
   .apresentacao__descricao { margin: 0 auto 1.5rem; }
@@ -588,6 +726,22 @@ main {
   .certificado__info { grid-row: 2; }
 
   .formacao__destaques { grid-template-columns: 1fr; }
+
+  .sobre__conteudo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .rodape__email {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem;
+  }
+
+  .rodape__email-texto {
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
 
   .formacao__card { padding: 1.5rem; }
 

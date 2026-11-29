@@ -3,6 +3,31 @@
 // Para adicionar ou alterar conteúdo, edite só este arquivo.
 // ================================================
 
+// ----- SOBRE MIM -----
+// paragrafos: cada texto entre aspas vira um parágrafo.
+// interesses: coisas suas fora da programação (3 ou 4 é o ideal).
+const sobre = {
+    paragrafos: [
+    'Nasci e cresci em Recife. Durante muito tempo, o caminho esperado para mim era o de uma carreira tradicional, estável e previsível. Mas eu nunca me vi seguindo um roteiro pronto: queria construir algo meu.',
+    'Encontrei isso na programação. Ela me dá autonomia para empreender, criar soluções que chegam a qualquer lugar e trabalhar com pessoas do mundo todo, conhecendo culturas diferentes da minha no caminho.',
+    'Na gestão, o que me move não é dar ordens, mas entender o problema como um todo, tanto do grupo quanto de cada pessoa, e encontrar uma forma de resolvê-lo em que todos evoluam juntos. O back-end é onde estão os desafios que mais me prendem: quero entendê-lo por completo para conseguir explicá-lo e simplificá-lo para minha equipe, e assim fazer o projeto avançar com leveza.'
+  ],
+   interesses: [
+    {
+      titulo: 'Alvirrubro de berço',
+      descricao: 'Cresci indo aos Aflitos com minha família para ver o Náutico. Hoje, cada jogo mistura saudade do passado com o carinho pelas memórias que continuo criando lá.'
+    },
+    {
+      titulo: 'Marvel e Star Wars',
+      descricao: 'Sou fã dos quadrinhos da Marvel (meu cachorro tem nome inspirado no Thor) e de Star Wars. Me fascina como esses universos unem o fantástico a temas reais e relevantes.'
+    },
+    {
+      titulo: 'Viajar',
+      descricao: 'Conhecer lugares é, para mim, conhecer novas formas de pensar. Entender pontos de vista diferentes do meu é um dos meus maiores propósitos.'
+    }
+  ]
+};
+
 // ----- FORMAÇÃO (aparece em destaque, no topo da seção) -----
 // status: por exemplo 'Em andamento', 'Concluído' ou 'Trancado'
 const formacao = [
@@ -47,7 +72,7 @@ const habilidades = [
   },
   {
     grupo: 'Gestão',
-    itens: ['Scrum', 'Kanban', 'GitHub Projects', 'Notion']
+    itens: ['Scrum', 'Kanban', 'GitHub Projects', 'Notion', 'Figma']
   },
   {
     grupo: 'Ferramentas',

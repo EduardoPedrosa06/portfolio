@@ -276,3 +276,53 @@ secoes.forEach((secao) => {
   secao.classList.add('revelar');
   observador.observe(secao);
 });
+
+// ============================================
+// SOBRE MIM
+// ============================================
+
+const sobreTexto = document.querySelector('.sobre__texto');
+const sobreLista = document.querySelector('.sobre__lista');
+
+sobre.paragrafos.forEach((texto) => {
+  const p = document.createElement('p');
+  p.textContent = texto;
+  sobreTexto.appendChild(p);
+});
+
+sobre.interesses.forEach((interesse) => {
+  const item = document.createElement('li');
+  item.className = 'sobre__item';
+  item.innerHTML = `
+    <span class="sobre__item-titulo"></span>
+    <span class="sobre__item-descricao"></span>
+  `;
+  item.querySelector('.sobre__item-titulo').textContent = interesse.titulo;
+  item.querySelector('.sobre__item-descricao').textContent = interesse.descricao;
+  sobreLista.appendChild(item);
+});
+
+// ============================================
+// COPIAR EMAIL
+// ============================================
+
+document.querySelectorAll('.copiar-email').forEach((botao) => {
+  const acao = botao.querySelector('.copiar-email__acao');
+  const textoOriginal = acao.textContent;
+
+  botao.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(botao.dataset.email);
+      acao.textContent = textoOriginal === 'copiar' ? 'copiado ✓' : 'Copiado ✓';
+      botao.classList.add('copiado');
+    } catch {
+      window.location.href = `mailto:${botao.dataset.email}`;
+      return;
+    }
+
+    setTimeout(() => {
+      acao.textContent = textoOriginal;
+      botao.classList.remove('copiado');
+    }, 2000);
+  });
+});

@@ -22,6 +22,7 @@
         <img src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
       </a>
       <ul class="menu__links">
+        <li><a href="#sobre">Sobre</a></li>
         <li><a href="#formacao">Formação</a></li>
         <li><a href="#habilidades">Habilidades</a></li>
         <li><a href="#projetos">Projetos</a></li>
@@ -42,11 +43,28 @@
         <p class="apresentacao__descricao">
           Gosto de entender um sistema por inteiro: do código que roda no servidor à forma como o projeto é planejado e&nbsp;entregue.
         </p>
-        <a href="mailto:eduardopedrosamiranda@gmail.com" class="apresentacao__email">
-          eduardopedrosamiranda@gmail.com
-        </a>
+       <button class="apresentacao__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
+  <span class="apresentacao__email-texto">eduardopedrosamiranda@gmail.com</span>
+  <span class="apresentacao__email-acao copiar-email__acao">copiar</span>
+</button>
       </div>
     </section>
+
+    <!-- ===== SOBRE MIM ===== -->
+<section id="sobre" class="secao">
+  <h2 class="secao__titulo">Sobre mim</h2>
+
+  <div class="sobre__conteudo">
+    <!-- Esquerda: texto (criado a partir de js/dados.js) -->
+    <div class="sobre__texto"></div>
+
+    <!-- Direita: interesses fora do código -->
+    <div class="sobre__interesses">
+      <h3 class="sobre__subtitulo">O que me move</h3>
+      <ul class="sobre__lista"></ul>
+    </div>
+  </div>
+</section>
 
     <!-- ===== FORMAÇÃO ===== -->
     <section id="formacao" class="secao">
@@ -97,7 +115,15 @@
   <!-- ===== RODAPÉ ===== -->
   <footer id="contato" class="rodape">
     <p class="rodape__chamada">Vamos conversar?</p>
-    <a href="mailto:eduardopedrosamiranda@gmail.com" class="rodape__email">eduardopedrosamiranda@gmail.com</a>
+    <div class="rodape__contato">
+    <button class="rodape__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
+    <span class="rodape__email-texto">eduardopedrosamiranda@gmail.com</span>
+    <span class="rodape__email-acao copiar-email__acao">Copiar</span>
+  </button>
+  <a href="https://mail.google.com/mail/?view=cm&to=eduardopedrosamiranda@gmail.com" target="_blank" class="rodape__gmail">
+    ou escrever pelo Gmail →
+  </a>
+</div>
     <ul class="rodape__links">
       <li><a href="https://github.com/EduardoPedrosa06" target="_blank">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/eduardo-pedrosa-miranda-3baa12435/" target="_blank">LinkedIn</a></li>
