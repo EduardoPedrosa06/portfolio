@@ -47,11 +47,18 @@ const formacao = [
 // Nomes de arquivo: minúsculas, sem acento, sem espaço (use hífen).
 const certificados = [
   {
-    nome: 'Python Essentials',
-    instituicao: 'CISCO Academy',
+    nome: 'Python Essentials 1',
+    instituicao: 'CISCO Networking Academy',
     ano: '2026',
     arquivo: 'cisco-python-essentials.jpg'
   },
+  {
+    nome: 'JavaScript Essentials 1',
+    instituicao: 'CISCO Networking Academy',
+    ano: '2026',
+    arquivo: 'cisco-javascript-essentials.jpg'
+  },
+
   {
     nome: 'Excel',
     instituicao: 'ALURA',
