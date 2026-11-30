@@ -102,5 +102,12 @@ const projetos = [
     imagem: 'sentinelalog.jpeg',
     tecnologias: ['Python', 'Groq API'],
     link: 'https://github.com/joaofilipe23/Repositorio-do-Projeto-SentinelaLog'
-  }
+  },
+{
+  nome: 'Edge of Adventure',
+  descricao: 'Jogo de aventura em estilo retrô, desenvolvido em grupo com Bitsy Tuxedo e inspirado no universo de Hora de Aventura. O Rei Gelado roubou a torta da Princesa Jujuba, e o jogador controla o Jake para recuperá-la: explorando salas, conversando com personagens, coletando itens e resolvendo quebra-cabeças de diálogo até o confronto final. Fiquei responsável por programar os personagens e suas interações com os objetos do jogo, além de delegar as tarefas da equipe.',
+  imagem: 'edge-of-adventure.png',
+  link: 'https://bernardo-filho.itch.io/edge-of-adventure-2026',
+  textoLink: 'Jogar no itch.io →'
+},
 ];
