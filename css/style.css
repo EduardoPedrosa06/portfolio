@@ -39,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 40px;
+  scroll-padding-top: 60px;
 }
 
 body {
@@ -225,22 +225,7 @@ p {
   border-bottom: 1px solid var(--grafite);
 }
 
-/* Numeração automática das seções (01, 02, 03...) */
-main {
-  counter-reset: secao;
-}
 
-.secao__titulo::before {
-  counter-increment: secao;
-  content: counter(secao, decimal-leading-zero);
-  display: block;
-  font-family: var(--fonte-texto);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  color: var(--dourado-fosco);
-  margin-bottom: 0.4rem;
-}
 
 /* Animação suave ao rolar
    (anima o conteúdo da seção, e não a seção em si, para não
