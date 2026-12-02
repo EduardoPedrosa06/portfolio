@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Eduardo Pedrosa: desenvolvimento back-end e gestão em TI. Estudante de Ciência da Computação na CESAR School.">
+  <meta name="theme-color" content="#020A17">
+  <title>Formação e Habilidades — Eduardo Pedrosa</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header class="cabecalho">
+    <nav class="menu">
+      <a href="index.html" class="menu__logo">
+        <img src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
+      </a>
+      <ul class="menu__links">
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="formacao.html" aria-current="page">Formação</a></li>
+        <li><a href="formacao.html#habilidades">Habilidades</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== FORMAÇÃO ===== -->
+    <section id="formacao" class="secao">
+      <h2 class="secao__titulo">Formação & Certificados</h2>
+
+      <!-- Formação em destaque (criada a partir de js/dados.js) -->
+      <div class="formacao__destaques"></div>
+
+      <h3 class="secao__subtitulo">Certificados</h3>
+      <ul class="formacao__lista">
+        <!-- Os cursos são criados pelo JavaScript a partir de js/dados.js -->
+      </ul>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section id="habilidades" class="secao">
+      <h2 class="secao__titulo">Habilidades</h2>
+
+      <!-- Os grupos são criados pelo JavaScript a partir de js/dados.js -->
+      <div class="habilidades__grade"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer id="contato" class="rodape">
+    <p class="rodape__chamada">Vamos conversar?</p>
+    <div class="rodape__contato">
+      <button class="rodape__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
+        <span class="rodape__email-texto">eduardopedrosamiranda@gmail.com</span>
+        <span class="rodape__email-acao copiar-email__acao">Copiar</span>
+      </button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;to=eduardopedrosamiranda@gmail.com" target="_blank" class="rodape__gmail">
+        ou escrever pelo Gmail →
+      </a>
+    </div>
+    <ul class="rodape__links">
+      <li><a href="https://github.com/EduardoPedrosa06" target="_blank">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/eduardo-pedrosa-miranda-3baa12435/" target="_blank">LinkedIn</a></li>
+    </ul>
+    <p class="rodape__copyright">© 2026 Eduardo Pedrosa</p>
+  </footer>
+
+  <!-- ===== JANELA DO CERTIFICADO ===== -->
+  <dialog class="modal" id="modal-certificado">
+    <button class="modal__fechar" aria-label="Fechar">✕</button>
+    <div class="modal__conteudo"></div>
+  </dialog>
+
+  <script src="js/dados.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

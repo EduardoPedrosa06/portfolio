@@ -12,7 +12,7 @@ const caixaImagem = document.querySelector('.detalhes__imagem');
 const caixaDescricao = document.querySelector('.detalhes__descricao');
 const caixaLink = document.querySelector('.detalhes__link');
 const caixaTecnologias = document.querySelector('.detalhes__tecnologias');
-
+if (palco){
 // ===== 2. CONFIGURAÇÕES DA ESPIRAL =====
 const itensPorVolta = Math.min(8, Math.max(3, projetos.length));
 const passoAngulo = 360 / itensPorVolta;
@@ -191,6 +191,7 @@ window.addEventListener('pointermove', (e) => {
     arrastando = false;
   });
 });
+}
 
 // ============================================
 // FORMAÇÃO & CERTIFICADOS
@@ -198,7 +199,7 @@ window.addEventListener('pointermove', (e) => {
 
 const listaCertificados = document.querySelector('.formacao__lista');
 const destaques = document.querySelector('.formacao__destaques');
-
+if (destaques){
 // Cria um card em destaque para cada item de "formacao" (dados.js)
 formacao.forEach((item) => {
   const card = document.createElement('article');
@@ -270,13 +271,13 @@ botaoFechar.addEventListener('click', () => modal.close());
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
 });
-
+}
 // ============================================
 // HABILIDADES
 // ============================================
 
 const grade = document.querySelector('.habilidades__grade');
-
+if (grade){
 habilidades.forEach((bloco) => {
   const grupo = document.createElement('div');
   grupo.className = 'habilidades__grupo';
@@ -299,7 +300,7 @@ habilidades.forEach((bloco) => {
   grupo.appendChild(lista);
   grade.appendChild(grupo);
 });
-
+}
 // ============================================
 // ANIMAÇÃO AO ROLAR
 // ============================================
@@ -326,7 +327,7 @@ secoes.forEach((secao) => {
 
 const sobreTexto = document.querySelector('.sobre__texto');
 const sobreLista = document.querySelector('.sobre__lista');
-
+if (sobreTexto){
 sobre.paragrafos.forEach((texto) => {
   const p = document.createElement('p');
   p.textContent = texto;
@@ -344,7 +345,7 @@ sobre.interesses.forEach((interesse) => {
   item.querySelector('.sobre__item-descricao').textContent = interesse.descricao;
   sobreLista.appendChild(item);
 });
-
+}
 // ============================================
 // COPIAR EMAIL
 // ============================================

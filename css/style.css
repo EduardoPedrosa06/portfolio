@@ -118,6 +118,13 @@ p {
 
 .menu__links a:hover { color: var(--champanhe); }
 
+/* Link da página atual no menu */
+.menu__links a[aria-current="page"] {
+  color: var(--champanhe);
+  border-bottom: 1px solid var(--dourado-fosco);
+  padding-bottom: 2px;
+}
+
 /* ===== APRESENTAÇÃO ===== */
 .apresentacao {
   max-width: 1100px;

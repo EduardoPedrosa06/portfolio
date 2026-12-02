@@ -19,14 +19,14 @@
   <!-- ===== MENU ===== -->
   <header class="cabecalho">
     <nav class="menu">
-      <a href="#inicio" class="menu__logo">
+      <a href="index.html" class="menu__logo">
         <img src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
       </a>
       <ul class="menu__links">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#formacao">Formação</a></li>
-        <li><a href="#habilidades">Habilidades</a></li>
-        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="index.html#sobre" aria-current="page">Sobre</a></li>
+        <li><a href="formacao.html">Formação</a></li>
+        <li><a href="formacao.html#habilidades">Habilidades</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -47,7 +47,6 @@
         <button class="apresentacao__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
           <span class="apresentacao__email-texto">eduardopedrosamiranda@gmail.com</span>
           <span class="apresentacao__email-acao copiar-email__acao">copiar</span>
-          <span class="copiar-email__status sr-only" role="status" aria-live="polite"></span>
         </button>
       </div>
     </section>
@@ -68,51 +67,6 @@
       </div>
     </section>
 
-    <!-- ===== FORMAÇÃO ===== -->
-    <section id="formacao" class="secao">
-      <h2 class="secao__titulo">Formação & Certificados</h2>
-
-      <!-- Formação em destaque (criada a partir de js/dados.js) -->
-      <div class="formacao__destaques"></div>
-
-      <h3 class="secao__subtitulo">Certificados</h3>
-      <ul class="formacao__lista">
-        <!-- Os cursos são criados pelo JavaScript a partir de js/dados.js -->
-      </ul>
-    </section>
-
-    <!-- ===== HABILIDADES ===== -->
-    <section id="habilidades" class="secao">
-      <h2 class="secao__titulo">Habilidades</h2>
-
-      <!-- Os grupos são criados pelo JavaScript a partir de js/dados.js -->
-      <div class="habilidades__grade"></div>
-    </section>
-
-    <!-- ===== PROJETOS ===== -->
-    <section id="projetos" class="secao">
-      <h2 class="secao__titulo">Projetos</h2>
-
-      <div class="projetos__conteudo">
-        <!-- Esquerda: a hélice (os cards são criados pelo JavaScript) -->
-        <div class="palco">
-          <div class="helice"></div>
-        </div>
-
-        <!-- Direita: a caixa de detalhes -->
-        <article class="detalhes">
-          <p class="detalhes__numero">—</p>
-          <h3 class="detalhes__nome">Selecione um projeto</h3>
-          <img class="detalhes__imagem" src="assets/img/logo.png" alt="Logo de Eduardo Pedrosa">
-          <p class="detalhes__descricao">
-            Clique em um dos cards da hélice para ver os detalhes. Você também pode arrastar para girar.
-          </p>
-          <ul class="detalhes__tecnologias"></ul>
-          <a class="detalhes__link" href="#" target="_blank" hidden>Ver código no GitHub →</a>
-        </article>
-      </div>
-    </section>
-
   </main>
 
   <!-- ===== RODAPÉ ===== -->
@@ -122,7 +76,6 @@
       <button class="rodape__email copiar-email" data-email="eduardopedrosamiranda@gmail.com">
         <span class="rodape__email-texto">eduardopedrosamiranda@gmail.com</span>
         <span class="rodape__email-acao copiar-email__acao">Copiar</span>
-        <span class="copiar-email__status sr-only" role="status" aria-live="polite"></span>
       </button>
       <a href="https://mail.google.com/mail/?view=cm&amp;to=eduardopedrosamiranda@gmail.com" target="_blank" class="rodape__gmail">
         ou escrever pelo Gmail →
@@ -134,12 +87,6 @@
     </ul>
     <p class="rodape__copyright">© 2026 Eduardo Pedrosa</p>
   </footer>
-
-  <!-- ===== JANELA DO CERTIFICADO ===== -->
-  <dialog class="modal" id="modal-certificado">
-    <button class="modal__fechar" aria-label="Fechar">✕</button>
-    <div class="modal__conteudo"></div>
-  </dialog>
 
   <script src="js/dados.js"></script>
   <script src="js/script.js"></script>
