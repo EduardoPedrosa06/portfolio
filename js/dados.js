@@ -47,21 +47,20 @@ const formacao = [
 // Nomes de arquivo: minúsculas, sem acento, sem espaço (use hífen).
 const certificados = [
   {
+    nome: 'JavaScript Essentials 1',
+    instituicao: 'Cisco Networking Academy · CESAR School',
+    ano: '2026',
+    arquivo: 'cisco-javascript-essentials.jpg'
+  },
+  {
     nome: 'Python Essentials 1',
-    instituicao: 'CISCO Networking Academy',
+    instituicao: 'Cisco Networking Academy',
     ano: '2026',
     arquivo: 'cisco-python-essentials.jpg'
   },
   {
-    nome: 'JavaScript Essentials 1',
-    instituicao: 'CISCO Networking Academy',
-    ano: '2026',
-    arquivo: 'cisco-javascript-essentials.jpg'
-  },
-
-  {
     nome: 'Excel',
-    instituicao: 'ALURA',
+    instituicao: 'Alura',
     ano: '2026',
     arquivo: 'trilha-excel-alura.pdf'
   }
@@ -97,9 +96,9 @@ const habilidades = [
 const projetos = [
   {
     nome: 'Alô Recife',
-    descricao: 'Projeto desenvolvido em equipe na CESAR School, unindo alunos de Ciência da Computação e Design. O Alô Recife transforma orelhões desativados em Totenfones: a partir de algumas perguntas simples, eles recomendam o passeio ideal para o perfil de cada pessoa, dos pontos turísticos clássicos aos cantinhos pouco conhecidos. O hardware foi montado com Arduino e programado em C/C++.',
+    descricao: 'Projeto Destaque do 1º período na Mostra TechDesign da CESAR School. Desenvolvido em equipe com alunos de Ciência da Computação e Design, o Alô Recife transforma orelhões desativados em totenfones: totens interativos, acessíveis em 4 idiomas, que fazem algumas perguntas e recomendam o passeio ideal para cada perfil, dos pontos turísticos clássicos aos cantinhos pouco conhecidos. A interface roda em HTML, CSS, JavaScript e Python, conectada a um Arduino UNO que liga os botões físicos à tela.',
     imagem: 'alo-recife.png',
-    tecnologias: ['Arduino', 'C/C++'],
+    tecnologias: ['HTML', 'CSS', 'JavaScript', 'Python', 'Arduino'],
     link: 'https://sites.google.com/cesar.school/projeto-1-g10/home',
     textoLink: 'Visitar site do projeto →'
   },
@@ -110,11 +109,12 @@ const projetos = [
     tecnologias: ['Python', 'Groq API'],
     link: 'https://github.com/joaofilipe23/Repositorio-do-Projeto-SentinelaLog'
   },
-{
-  nome: 'Edge of Adventure',
-  descricao: 'Jogo de aventura em estilo retrô, desenvolvido em grupo com Bitsy Tuxedo e inspirado no universo de Hora de Aventura. O Rei Gelado roubou a torta da Princesa Jujuba, e o jogador controla o Jake para recuperá-la: explorando salas, conversando com personagens, coletando itens e resolvendo quebra-cabeças de diálogo até o confronto final. Fiquei responsável por programar os personagens e suas interações com os objetos do jogo, além de delegar as tarefas da equipe.',
-  imagem: 'edge-of-adventure.png',
-  link: 'https://bernardo-filho.itch.io/edge-of-adventure-2026',
-  textoLink: 'Jogar no itch.io →'
-},
+  {
+    nome: 'Edge of Adventure',
+    descricao: 'Jogo de aventura em estilo retrô, desenvolvido em grupo com Bitsy Tuxedo e inspirado no universo de Hora de Aventura. O Rei Gelado roubou a torta da Princesa Jujuba, e o jogador controla o Jake para recuperá-la: explorando salas, conversando com personagens, coletando itens e resolvendo quebra-cabeças de diálogo até o confronto final. Fiquei responsável por programar os personagens e suas interações com os objetos do jogo, além de delegar as tarefas da equipe.',
+    imagem: 'edge-of-adventure.png',
+    tecnologias: ['Bitsy', 'Tuxedo'],
+    link: 'https://bernardo-filho.itch.io/edge-of-adventure-2026',
+    textoLink: 'Jogar no itch.io →'
+  }
 ];
