@@ -97,7 +97,7 @@ const projetos = [
   {
     nome: 'Alô Recife',
     descricao: 'Projeto Destaque do 1º período na Mostra TechDesign da CESAR School. Desenvolvido em equipe com alunos de Ciência da Computação e Design, o Alô Recife transforma orelhões desativados em totenfones: totens interativos, acessíveis em 4 idiomas, que fazem algumas perguntas e recomendam o passeio ideal para cada perfil, dos pontos turísticos clássicos aos cantinhos pouco conhecidos. A interface roda em HTML, CSS, JavaScript e Python, conectada a um Arduino UNO que liga os botões físicos à tela.',
-    imagem: 'alo-recife.png',
+    imagem: 'alo-recife.webp',
     tecnologias: ['HTML', 'CSS', 'JavaScript', 'Python', 'Arduino'],
     link: 'https://sites.google.com/cesar.school/projeto-1-g10/home',
     textoLink: 'Visitar site do projeto →'
@@ -105,14 +105,14 @@ const projetos = [
   {
     nome: 'SentinelaLog',
     descricao: 'Sistema de cibersegurança em Python que monitora acessos em laboratórios de informática e classifica cada um como normal, suspeito ou crítico, explicando o motivo. Os registros são imutáveis e protegidos por um selo de integridade encadeado, inspirado em cadeias de hash, que denuncia qualquer alteração. Inclui auditoria completa, bloqueio automático após falhas e um assistente de IA para explicar os riscos.',
-    imagem: 'sentinelalog.jpeg',
+    imagem: 'sentinelalog.webp',
     tecnologias: ['Python', 'Groq API'],
     link: 'https://github.com/joaofilipe23/Repositorio-do-Projeto-SentinelaLog'
   },
   {
     nome: 'Edge of Adventure',
     descricao: 'Jogo de aventura em estilo retrô, desenvolvido em grupo com Bitsy Tuxedo e inspirado no universo de Hora de Aventura. O Rei Gelado roubou a torta da Princesa Jujuba, e o jogador controla o Jake para recuperá-la: explorando salas, conversando com personagens, coletando itens e resolvendo quebra-cabeças de diálogo até o confronto final. Fiquei responsável por programar os personagens e suas interações com os objetos do jogo, além de delegar as tarefas da equipe.',
-    imagem: 'edge-of-adventure.png',
+    imagem: 'edge-of-adventure.webp',
     tecnologias: ['Bitsy', 'Tuxedo'],
     link: 'https://bernardo-filho.itch.io/edge-of-adventure-2026',
     textoLink: 'Jogar no itch.io →'

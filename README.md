@@ -15,6 +15,9 @@ Personal portfolio built from scratch with HTML, CSS and vanilla JavaScript, wit
 - **Responsive layout** built with Flexbox and Grid.
 - **Accessibility**: semantic HTML, visible keyboard focus, `prefers-reduced-motion` support and screen reader-only text.
 - **Valid HTML**: passes the W3C Markup Validation Service with no errors or warnings.
+- **Lighthouse scores**: 99+ in Performance and 100 in Accessibility, Best Practices and SEO.
+- **Optimized assets**: WebP images and preloaded hero photo; total page weight reduced from 547 KB to 182 KB.
+- **Rich link previews**: Open Graph tags and Schema.org structured data (Person).
 
 ## Project management
 
