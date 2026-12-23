@@ -22,7 +22,7 @@ let raio = 260; // recalculado conforme o tamanho da tela
 // ===== 3. ESTADO DA ANIMAÇÃO =====
 let rotacao = 0;
 let velocidade = 0.15;
-let alvo = null;       // ângulo para onde a hélice deve ir ao selecionar
+let alvo = null;       
 let arrastando = false;
 let moveu = false;
 let inicioX = 0;
@@ -43,7 +43,7 @@ projetos.forEach((projeto, i) => {
     <span class="helice__nome">${projeto.nome}</span>
   `;
 
-  // se o projeto tiver imagem, ela vira o fundo do card
+  
   if (projeto.imagem) {
     card.classList.add('helice__item--imagem');
     card.style.backgroundImage =
@@ -53,7 +53,7 @@ projetos.forEach((projeto, i) => {
   card.dataset.angulo = i * passoAngulo;
 
   card.addEventListener('click', () => {
-    if (moveu) return; // foi um arraste, não um clique
+    if (moveu) return; 
     selecionar(i, card);
   });
 
@@ -135,9 +135,9 @@ function selecionar(indice, card) {
 // ===== 6. ANIMAÇÃO =====
 function animar() {
   if (alvo !== null) {
-    rotacao += (alvo - rotacao) * 0.08;   // aproxima suavemente do alvo
+    rotacao += (alvo - rotacao) * 0.08;   
   } else if (!arrastando) {
-    rotacao += velocidade;               // giro automático
+    rotacao += velocidade;               
   }
 
   helice.style.transform = `rotateX(-10deg) rotateY(${-rotacao}deg)`;
@@ -146,7 +146,7 @@ function animar() {
     const relativo = (Number(card.dataset.angulo) - rotacao) * Math.PI / 180;
     const frente = (Math.cos(relativo) + 1) / 2;
     card.style.opacity = 0.15 + frente * 0.85;
-    card.style.pointerEvents = frente > 0.5 ? 'auto' : 'none'; // só os da frente são clicáveis
+    card.style.pointerEvents = frente > 0.5 ? 'auto' : 'none'; 
   });
 
   if (animando) requestAnimationFrame(animar);
@@ -177,7 +177,7 @@ window.addEventListener('pointermove', (e) => {
 
   if (Math.abs(e.clientX - inicioX) > 5) {
     moveu = true;
-    alvo = null; // o usuário assumiu o controle: volta ao giro livre
+    alvo = null; 
   }
 
   rotacao -= (e.clientX - ultimoX) * 0.3;
@@ -239,7 +239,7 @@ certificados.forEach((curso) => {
   if (curso.arquivo) {
     botao.addEventListener('click', () => abrirCertificado(curso));
   } else {
-    botao.disabled = true; // sem arquivo: não abre nada
+    botao.disabled = true; 
   }
 
   item.appendChild(botao);
@@ -310,7 +310,7 @@ const observador = new IntersectionObserver((entradas) => {
   entradas.forEach((entrada) => {
     if (entrada.isIntersecting) {
       entrada.target.classList.add('visivel');
-      observador.unobserve(entrada.target); // anima só uma vez
+      observador.unobserve(entrada.target); 
     }
   });
 }, { threshold: 0.15 });

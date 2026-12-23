@@ -27,7 +27,6 @@
   display: none !important;
 }
 
-/* Texto só para leitores de tela (invisível na tela) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -130,7 +129,7 @@ p {
   isolation: isolate;
 }
 
-/* Linhas de circuito no fundo da apresentação */
+
 .apresentacao::before {
   content: '';
   position: absolute;
